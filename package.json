@@ -1,0 +1,36 @@
+{
+  "name": "playwright-automation-zero-to-production",
+  "version": "1.0.0",
+  "description": "A production style Playwright automation framework: Config/Env, Auth reuse, Page Objects + Fixtures, Cucumber BDD, API + DB layer, Schema validation, an isolated AI agent layer, and CI/CD with reporting. Companion repo to the Playwright Automation, Zero to Production curriculum.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Abhijeet Jagtap",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:db": "playwright test tests/db",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:shard1": "playwright test --shard=1/2",
+    "test:shard2": "playwright test --shard=2/2",
+    "bdd": "cucumber-js",
+    "bdd:smoke": "cucumber-js --tags @smoke",
+    "db:seed": "node db/seed.js",
+    "report:html": "playwright show-report",
+    "report:allure:generate": "npx allure-commandline generate allure-results --clean -o allure-report",
+    "report:allure:open": "npx allure-commandline open allure-report",
+    "codegen": "playwright codegen https://www.saucedemo.com"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.0",
+    "@cucumber/cucumber": "^11.0.1",
+    "allure-playwright": "^3.0.6",
+    "ajv": "^8.17.1",
+    "sql.js": "^1.11.0",
+    "dotenv": "^16.4.5"
+  }
+}

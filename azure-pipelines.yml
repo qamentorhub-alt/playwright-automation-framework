@@ -1,0 +1,52 @@
+# Alternate CI/CD option (Curriculum Session 21). GitHub Actions
+# (.github/workflows/playwright.yml) is the primary pipeline for this repo;
+# this file is included so the Azure DevOps flow taught in the curriculum
+# has a working reference implementation too.
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+strategy:
+  matrix:
+    shard_1_of_2:
+      shardIndex: 1
+      shardTotal: 2
+    shard_2_of_2:
+      shardIndex: 2
+      shardTotal: 2
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: 'Install Node.js'
+
+  - script: npm ci
+    displayName: 'Install dependencies'
+
+  - script: npx playwright install --with-deps chromium
+    displayName: 'Install Playwright browsers'
+
+  - script: npx playwright test --shard=$(shardIndex)/$(shardTotal)
+    displayName: 'Run Playwright tests (shard $(shardIndex)/$(shardTotal))'
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      pathToPublish: 'reports/html-report'
+      artifactName: 'playwright-html-report-$(shardIndex)'
+    displayName: 'Publish HTML report'
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      pathToPublish: 'allure-results'
+      artifactName: 'allure-results-$(shardIndex)'
+    displayName: 'Publish Allure results'
